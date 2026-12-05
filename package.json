@@ -1,0 +1,19 @@
+{
+  "name": "cinema-booking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "dev:worker": "node --watch src/worker.js",
+    "start": "node src/server.js",
+    "start:worker": "node src/worker.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
