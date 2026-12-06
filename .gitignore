@@ -42,3 +42,5 @@ Thumbs.db
 # Editor settings
 .idea/
 .vscode/
+
+.package-lock.json
