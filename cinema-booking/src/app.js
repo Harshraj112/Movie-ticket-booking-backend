@@ -1,6 +1,8 @@
 import Fastify from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { env } from './config/env.js';
+import { errorHandler } from './shared/error-handler.js';
+import { setupHealth } from './shared/health.js';
 
 const loggerOptions = {
   level: env.LOG_LEVEL,
@@ -24,6 +26,14 @@ export async function buildApp() {
     requestIdHeader: 'x-request-id', // reuse ID from upstream gateway if present
     genReqId: () => randomUUID(),    // otherwise generate a globally unique one
   });
+
+  app.setErrorHandler(errorHandler);
+  setupHealth(app);
+  app.setNotFoundHandler((request, reply) =>
+    reply.status(404).send({
+      error: { code: 'ROUTE_NOT_FOUND', message: `${request.method} ${request.url} not found`, requestId: request.id },
+    }),
+  );
 
   // Return the ID so clients/support can quote it in bug reports
   app.addHook('onSend', async (request, reply) => {
